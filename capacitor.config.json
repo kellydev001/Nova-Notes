@@ -1,0 +1,6 @@
+{
+  "appId": "com.novanotes.app",
+  "appName": "Nova Notes",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
