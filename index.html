@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b2e">
+<title>Nova Notes</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #100b2e;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 25px 20px 120px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 85% 25%, #8c397d55, transparent 40%),
+    radial-gradient(ellipse at 10% 65%, #3926a055, transparent 45%),
+    linear-gradient(145deg, #100b2e, #211044 55%, #100b2e);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px 0 30px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  border: 1px solid #b34aff;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #7225b8, #24145a);
+  box-shadow: 0 0 20px #9b36ff66;
+}
+
+.brand h1 {
+  font-size: 23px;
+}
+
+.brand p {
+  color: #c6a5ff;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.settings {
+  border: 1px solid #a77aff66;
+  background: #ffffff12;
+  color: white;
+  font-size: 22px;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  cursor: pointer;
+}
+
+.welcome {
+  padding: 23px;
+  border: 1px solid #c18aff66;
+  border-radius: 25px;
+  background: #ffffff12;
+  backdrop-filter: blur(15px);
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: #d9c3ff;
+  font-size: 15px;
+}
+
+.welcome .line {
+  width: 85px;
+  height: 5px;
+  border-radius: 10px;
+  background: #a334ff;
+  margin-top: 20px;
+  box-shadow: 0 0 12px #a334ff;
+}
+
+.section-title {
+  margin: 25px 0 15px;
+  font-size: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.feature {
+  min-height: 145px;
+  padding: 17px 13px;
+  border-radius: 22px;
+  border: 1px solid #a77aff66;
+  background: #ffffff12;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: .25s;
+}
+
+.feature:active {
+  transform: scale(.96);
+}
+
+.feature .emoji {
+  font-size: 29px;
+  margin-bottom: 13px;
+}
+
+.feature h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.feature p {
+  color: #d0bde9;
+  font-size: 11px;
+}
+
+.purple { box-shadow: inset 0 -3px 20px #a000ff44; }
+.blue { box-shadow: inset 0 -3px 20px #00cfff44; }
+.orange { box-shadow: inset 0 -3px 20px #ff9b0044; }
+.green { box-shadow: inset 0 -3px 20px #38ff7044; }
+
+.quote {
+  padding: 22px;
+  margin-top: 25px;
+  border-radius: 22px;
+  background: #ffffff12;
+  border: 1px solid #bd91ff66;
+}
+
+.quote small {
+  color: #c58aff;
+  font-weight: bold;
+}
+
+.quote p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-heading {
+  font-size: 24px;
+  margin: 20px 0;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  color: white;
+  background: #ffffff13;
+  border: 1px solid #a77aff77;
+  border-radius: 12px;
+  outline: none;
+  font: inherit;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #c6b5df;
+}
+
+.primary {
+  padding: 13px 20px;
+  background: linear-gradient(100deg, #8a35ed, #cf45b9);
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px 0;
+}
+
+.note-card, .message-card {
+  padding: 17px;
+  margin: 13px 0;
+  border: 1px solid #a77aff55;
+  background: #ffffff12;
+  border-radius: 17px;
+  overflow-wrap: anywhere;
+}
+
+.note-card h3 {
+  margin-bottom: 8px;
+}
+
+.note-card p {
+  color: #d8c9ed;
+  white-space: pre-wrap;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.secondary {
+  background: #ffffff18;
+  color: white;
+  border: 1px solid #ffffff30;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.message-card p {
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.empty {
+  color: #c6b5df;
+  text-align: center;
+  padding: 25px 5px;
+}
+
+.more-item {
+  padding: 17px;
+  border-radius: 15px;
+  background: #ffffff12;
+  border: 1px solid #a77aff44;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 460px);
+  z-index: 100;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px;
+  background: #110b2be8;
+  backdrop-filter: blur(20px);
+  border: 1px solid #a33dff;
+  border-radius: 30px;
+  box-shadow: 0 0 24px #8b35ff77;
+  transition: opacity .35s, transform .35s;
+}
+
+.bottom-nav.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 30px);
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: #d9d0eb;
+  font-size: 11px;
+  cursor: pointer;
+  min-width: 65px;
+}
+
+.nav-btn span {
+  font-size: 22px;
+}
+
+.nav-btn.active {
+  color: #c78aff;
+  text-shadow: 0 0 10px #ad48ff;
+}
+
+.light-mode {
+  background: #eee8ff;
+  color: #211044;
+}
+
+.light-mode .app {
+  background: linear-gradient(145deg, #f6edff, #e8dfff);
+}
+
+.light-mode .welcome,
+.light-mode .feature,
+.light-mode .quote,
+.light-mode .note-card,
+.light-mode .message-card,
+.light-mode .more-item {
+  background: #ffffffcc;
+  color: #211044;
+}
+
+.light-mode input,
+.light-mode textarea {
+  background: white;
+  color: #211044;
+}
+
+.light-mode .bottom-nav {
+  background: #eee8fff2;
+  color: #211044;
+}
+
+.light-mode .nav-btn {
+  color: #39205d;
+}
+
+.light-mode .nav-btn.active {
+  color: #8525c7;
+}
+
+.light-mode .welcome p,
+.light-mode .feature p,
+.light-mode .note-card p {
+  color: #604b7b;
+}
+
+@media (max-width: 360px) {
+  .app { padding-left: 14px; padding-right: 14px; }
+  .welcome h2 { font-size: 19px; }
+  .feature { min-height: 130px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">📝</div>
+    <div>
+      <h1>Nova Notes</h1>
+      <p>Your personal space</p>
+    </div>
+  </div>
+  <button class="settings" onclick="showPage('more')">⚙</button>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+  <div class="welcome">
+    <h2 id="welcomeText">Good day! 👋</h2>
+    <p>Make today meaningful.</p>
+    <div class="line"></div>
+  </div>
+
+  <h2 class="section-title">Explore your space</h2>
+
+  <div class="grid">
+    <div class="feature purple" onclick="showPage('notes')">
+      <div class="emoji">📝</div>
+      <h3>My Notes</h3>
+      <p>Write & save notes</p>
+    </div>
+
+    <div class="feature blue" onclick="showPage('greetings')">
+      <div class="emoji">💬</div>
+      <h3>Greetings</h3>
+      <p>Beautiful messages</p>
+    </div>
+
+    <div class="feature orange" onclick="showPage('greetings')">
+      <div class="emoji">💡</div>
+      <h3>Inspiration</h3>
+      <p>Daily motivation</p>
+    </div>
+
+    <div class="feature green" onclick="showPage('more')">
+      <div class="emoji">💚</div>
+      <h3>Favourites</h3>
+      <p>Your saved content</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    <small>✦ THOUGHT OF THE DAY</small>
+    <p>Every great achievement begins with a small step.</p>
+  </div>
+
+</section>
+
+<!-- NOTES -->
+<section id="notes" class="page">
+  <h2 class="page-heading">📝 My Notes</h2>
+
+  <input id="noteTitle" placeholder="Note title...">
+  <textarea id="noteContent" placeholder="Write your thoughts here..."></textarea>
+  <button class="primary" onclick="saveNote()">＋ Save note</button>
+
+  <h3 class="section-title">Your saved notes</h3>
+  <input id="searchNotes" placeholder="Search notes..." oninput="renderNotes()">
+  <div id="notesList"></div>
+</section>
+
+<!-- GREETINGS -->
+<section id="greetings" class="page">
+  <h2 class="page-heading">💬 Greetings</h2>
+  <p style="color:#d0bde9">Beautiful messages for every occasion.</p>
+  <div id="greetingsList"></div>
+
+  <h3 class="section-title">Daily inspiration</h3>
+  <div class="message-card">
+    <p id="dailyQuote">Believe in yourself. Every small step matters.</p>
+    <button class="secondary" onclick="copyText(document.getElementById('dailyQuote').innerText)">Copy quote</button>
+  </div>
+</section>
+
+<!-- MORE -->
+<section id="more" class="page">
+  <h2 class="page-heading">✨ More</h2>
+
+  <div class="more-item" onclick="showFavourites()">
+    ❤️ My favourites
+  </div>
+
+  <div class="more-item" onclick="toggleTheme()">
+    🌙 Change appearance
+  </div>
+
+  <div class="more-item" onclick="showAbout()">
+    ℹ️ About Nova Notes
+  </div>
+
+  <div id="moreContent"></div>
+</section>
+
+</div>
+
+<!-- FOUR FLOATING NAVIGATION BUTTONS -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')">
+    <span>⌂</span>Home
+  </button>
+  <button class="nav-btn" data-page="notes" onclick="showPage('notes')">
+    <span>▤</span>Notes
+  </button>
+  <button class="nav-btn" data-page="greetings" onclick="showPage('greetings')">
+    <span>🎁</span>Greetings
+  </button>
+  <button class="nav-btn" data-page="more" onclick="showPage('more')">
+    <span>♙</span>More
+  </button>
+</nav>
+
+<script>
+const getData = (key, fallback) => {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+let notes = getData("nova_notes", []);
+let favourites = getData("nova_favourites", []);
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === page);
+  });
+
+  if (page === "notes") renderNotes();
+  if (page === "greetings") renderGreetings();
+
+  showNavigation();
+}
+
+function saveNote() {
+  const title = document.getElementById("noteTitle").value.trim();
+  const content = document.getElementById("noteContent").value.trim();
+
+  if (!title || !content) {
+    alert("Please enter both a title and note.");
+    return;
+  }
+
+  notes.unshift({
+    id: Date.now(),
+    title,
+    content
+  });
+
+  localStorage.setItem("nova_notes", JSON.stringify(notes));
+
+  document.getElementById("noteTitle").value = "";
+  document.getElementById("noteContent").value = "";
+
+  renderNotes();
+  alert("Your note has been saved!");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function renderNotes() {
+  const list = document.getElementById("notesList");
+  const search = document.getElementById("searchNotes").value.toLowerCase();
+
+  const filtered = notes.filter(note =>
+    note.title.toLowerCase().includes(search) ||
+    note.content.toLowerCase().includes(search)
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">No notes found. Create your first note!</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(note => `
+    <div class="note-card">
+      <h3>${escapeHTML(note.title)}</h3>
+      <p>${escapeHTML(note.content)}</p>
+      <div class="card-actions">
+        <button class="secondary" onclick="editNote(${note.id})">Edit</button>
+        <button class="secondary" onclick="deleteNote(${note.id})">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function editNote(id) {
+  const note = notes.find(n => n.id === id);
+  if (!note) return;
+
+  const title = prompt("Edit note title:", note.title);
+  if (title === null) return;
+
+  const content = prompt("Edit note content:", note.content);
+  if (content === null) return;
+
+  if (!title.trim() || !content.trim()) {
+    alert("Title and content cannot be empty.");
+    return;
+  }
+
+  note.title = title.trim();
+  note.content = content.trim();
+
+  localStorage.setItem("nova_notes", JSON.stringify(notes));
+  renderNotes();
+}
+
+function deleteNote(id) {
+  if (!confirm("Delete this note?")) return;
+
+  notes = notes.filter(n => n.id !== id);
+  localStorage.setItem("nova_notes", JSON.stringify(notes));
+  renderNotes();
+}
+
+const messages = [
+  {
+    title: "Good morning ☀️",
+    text: "Good morning! May your day be filled with happiness, peace and new opportunities."
+  },
+  {
+    title: "Good afternoon 🌻",
+    text: "Wishing you a beautiful afternoon filled with positive energy and success."
+  },
+  {
+    title: "Good evening 🌙",
+    text: "May your evening bring peace, relaxation and beautiful moments."
+  },
+  {
+    title: "Birthday wishes 🎂",
+    text: "Happy birthday! May this new year of your life bring happiness and wonderful achievements."
+  },
+  {
+    title: "Congratulations 🎉",
+    text: "Congratulations on your achievement! Your effort and dedication deserve recognition."
+  },
+  {
+    title: "Stay motivated 💜",
+    text: "Never stop learning, growing and believing in the possibilities ahead."
+  }
+];
+
+function renderGreetings() {
+  document.getElementById("greetingsList").innerHTML = messages.map((msg, index) => `
+    <div class="message-card">
+      <h3>${escapeHTML(msg.title)}</h3>
+      <p>${escapeHTML(msg.text)}</p>
+      <div class="card-actions">
+        <button class="secondary" onclick="copyText(messages[${index}].text)">Copy message</button>
+        <button class="secondary" onclick="toggleFavourite(${index})">♡ Save</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleFavourite(index) {
+  if (favourites.includes(index)) {
+    favourites = favourites.filter(i => i !== index);
+  } else {
+    favourites.push(index);
+  }
+
+  localStorage.setItem("nova_favourites", JSON.stringify(favourites));
+  alert("Favourite list updated!");
+}
+
+function showFavourites() {
+  const content = document.getElementById("moreContent");
+
+  content.innerHTML = "<h3 class='section-title'>❤️ Favourite messages</h3>";
+
+  if (!favourites.length) {
+    content.innerHTML += "<p class='empty'>No favourites saved yet.</p>";
+    return;
+  }
+
+  favourites.forEach(index => {
+    if (messages[index]) {
+      const card = document.createElement("div");
+      card.className = "message-card";
+
+      const title = document.createElement("h3");
+      title.textContent = messages[index].title;
+
+      const body = document.createElement("p");
+      body.textContent = messages[index].text;
+
+      card.append(title, body);
+      content.appendChild(card);
+    }
+  });
+}
+
+function showAbout() {
+  document.getElementById("moreContent").innerHTML = `
+    <div class="message-card">
+      <h3>Nova Notes ✨</h3>
+      <p>Your personal space for notes, greetings and inspiration.</p>
+      <p>Version 1.0</p>
+      <p>Designed for offline use.</p>
+    </div>
+  `;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Message copied!");
+  } catch {
+    prompt("Copy your message:", text);
+  }
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light-mode");
+  localStorage.setItem(
+    "nova_theme",
+    document.body.classList.contains("light-mode") ? "light" : "dark"
+  );
+}
+
+if (localStorage.getItem("nova_theme") === "light") {
+  document.body.classList.add("light-mode");
+}
+
+// Personalised time greeting
+const hour = new Date().getHours();
+const greeting =
+  hour < 12 ? "Good morning" :
+  hour < 17 ? "Good afternoon" : "Good evening";
+
+document.getElementById("welcomeText").textContent =
+  greeting + "! 👋";
+
+// Floating navigation: hide after 4 seconds of inactivity
+const nav = document.getElementById("bottomNav");
+let hideTimer;
+
+function showNavigation() {
+  nav.classList.remove("hidden");
+  clearTimeout(hideTimer);
+
+  hideTimer = setTimeout(() => {
+    nav.classList.add("hidden");
+  }, 4000);
+}
+
+["touchstart", "click", "scroll", "mousemove", "keydown"].forEach(event => {
+  document.addEventListener(event, showNavigation, { passive: true });
+});
+
+showNavigation();
+renderNotes();
+renderGreetings();
+
+</script>
+</body>
+</html>
